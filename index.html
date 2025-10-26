@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Método de Asignación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="galaxy-bg"></div>
+  <div class="container">
+    <h1 class="neon-title">Método de Asignación</h1>
+    <div class="card">
+      <p>Modo:</p>
+      <select id="modo" class="input-select">
+        <option value="max">Maximizar</option>
+        <option value="min" selected>Minimizar</option>
+      </select>
+
+      <label for="matriz" class="label">
+        Matriz de Costos (filas con salto de línea, columnas con coma):
+      </label>
+      <textarea id="matriz" rows="5" cols="40" class="input-area">4,1,3&#10;2,0,5&#10;3,2,2</textarea>
+
+      <div class="button-group">
+        <button class="neon-btn" onclick="resolver()">Resolver</button>
+        <button class="neon-btn alt" onclick="descargar()">📥 Descargar Resultado</button>
+        <button class="neon-btn install-btn" id="instalarBtn" onclick="instalarApp()">Instalar App</button>
+      </div>
+    </div>
+
+    <div id="resultado" class="resultado"></div>
+  </div>
+
+  <!-- Scripts: deben ir al final para asegurar que el DOM ya existe -->
+  <script src="hungarian.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Registrar el Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('✅ Service Worker registrado'))
+        .catch(err => console.error('❌ Error al registrar Service Worker', err));
+    }
+  </script>
+</body>
+</html>
